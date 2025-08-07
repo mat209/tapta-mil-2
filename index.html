@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinTap - Make Money Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes coinBounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        .coin-bounce { animation: coinBounce 0.3s ease-in-out; }
+        .sparkle { animation: sparkle 0.5s ease-in-out; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .coin-gradient {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white/10 backdrop-blur-md border-b border-white/20 p-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-white">💰 CoinTap</h1>
+            <div class="space-x-4">
+                <button onclick="showLogin()" class="text-white hover:text-yellow-300 transition-colors">Login</button>
+                <button onclick="showRegister()" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-lg font-semibold transition-colors">Sign Up</button>
+                <button onclick="showAdminLogin()" class="text-white/70 hover:text-white text-sm transition-colors">Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="container mx-auto px-4 py-16 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl font-bold text-white mb-6">Start Making Money Today!</h2>
+            <p class="text-xl text-white/80 mb-8">Tap coins, earn rewards, and redeem for real prizes. Join thousands of users already earning!</p>
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-4xl mb-4">📝</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">1. Register</h3>
+                    <p class="text-white/70">Sign up with your details and wait for approval</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-4xl mb-4">🪙</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">2. Tap Coins</h3>
+                    <p class="text-white/70">Tap the golden coin to earn points and rewards</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-4xl mb-4">🎁</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">3. Redeem</h3>
+                    <p class="text-white/70">Exchange your coins for gift cards and prizes</p>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <button onclick="showRegister()" class="bg-yellow-500 hover:bg-yellow-600 text-black px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105">
+                    Get Started Now
+                </button>
+                <div class="mt-6">
+                    <p class="text-white/80 mb-3">Share this game with friends:</p>
+                    <button onclick="shareOnFacebook()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors inline-flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        Share on Facebook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Screen -->
+    <div id="registerScreen" class="hidden container mx-auto px-4 py-16">
+        <div class="max-w-md mx-auto bg-white/10 backdrop-blur-md rounded-xl p-8 border border-white/20">
+            <h2 class="text-3xl font-bold text-white mb-6 text-center">Create Account</h2>
+            <form onsubmit="registerUser(event)" class="space-y-4">
+                <div>
+                    <label class="block text-white mb-2">Username</label>
+                    <input type="text" id="regName" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Choose a username">
+                </div>
+                <div>
+                    <label class="block text-white mb-2">Password</label>
+                    <input type="password" id="regPassword" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Create a password">
+                </div>
+                <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black py-3 rounded-lg font-semibold transition-colors">
+                    Register
+                </button>
+            </form>
+            <p class="text-center text-white/70 mt-4">
+                Already have an account? 
+                <button onclick="showLogin()" class="text-yellow-300 hover:text-yellow-400">Login here</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="hidden container mx-auto px-4 py-16">
+        <div class="max-w-md mx-auto bg-white/10 backdrop-blur-md rounded-xl p-8 border border-white/20">
+            <h2 class="text-3xl font-bold text-white mb-6 text-center">Welcome Back</h2>
+            <form onsubmit="loginUser(event)" class="space-y-4">
+                <div>
+                    <label class="block text-white mb-2">Username</label>
+                    <input type="text" id="loginEmail" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Enter your username">
+                </div>
+                <div>
+                    <label class="block text-white mb-2">Password</label>
+                    <input type="password" id="loginPassword" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black py-3 rounded-lg font-semibold transition-colors">
+                    Login
+                </button>
+            </form>
+            <p class="text-center text-white/70 mt-4">
+                Don't have an account? 
+                <button onclick="showRegister()" class="text-yellow-300 hover:text-yellow-400">Register here</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Admin Login -->
+    <div id="adminLoginScreen" class="hidden container mx-auto px-4 py-16">
+        <div class="max-w-md mx-auto bg-white/10 backdrop-blur-md rounded-xl p-8 border border-white/20">
+            <h2 class="text-3xl font-bold text-white mb-6 text-center">🔐 Admin Access</h2>
+            <form onsubmit="adminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-white mb-2">Admin Key</label>
+                    <input type="password" id="adminKey" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Enter admin key">
+                </div>
+                <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                    Access Admin Panel
+                </button>
+            </form>
+            <p class="text-center text-white/70 mt-4 text-sm">
+                <button onclick="showWelcome()" class="text-yellow-300 hover:text-yellow-400">← Back to Home</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Pending Status Screen -->
+    <div id="pendingScreen" class="hidden container mx-auto px-4 py-16 text-center">
+        <div class="max-w-md mx-auto bg-white/10 backdrop-blur-md rounded-xl p-8 border border-white/20">
+            <div class="text-6xl mb-6">⏳</div>
+            <h2 class="text-3xl font-bold text-white mb-4">Application Pending</h2>
+            <p class="text-white/80 mb-6">Thank you for registering! Your application is currently being reviewed by our admin team. Please check back later.</p>
+            <button onclick="logout()" class="bg-yellow-500 hover:bg-yellow-600 text-black px-6 py-3 rounded-lg font-semibold transition-colors">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Rejected Status Screen -->
+    <div id="rejectedScreen" class="hidden container mx-auto px-4 py-16 text-center">
+        <div class="max-w-md mx-auto bg-white/10 backdrop-blur-md rounded-xl p-8 border border-white/20">
+            <div class="text-6xl mb-6">❌</div>
+            <h2 class="text-3xl font-bold text-white mb-4">Application Rejected</h2>
+            <p class="text-white/80 mb-6">Unfortunately, your application has been rejected. Please contact support if you believe this is an error.</p>
+            <button onclick="logout()" class="bg-yellow-500 hover:bg-yellow-600 text-black px-6 py-3 rounded-lg font-semibold transition-colors">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="hidden container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- User Stats -->
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 mb-8 border border-white/20">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-white">Welcome, <span id="userName"></span>!</h2>
+                    <button onclick="logout()" class="text-white/70 hover:text-white transition-colors">Logout</button>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-yellow-400" id="coinCount">0</div>
+                        <div class="text-white/70">Coins Earned</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-400" id="tapCount">0</div>
+                        <div class="text-white/70">Total Taps</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-400" id="redeemCount">0</div>
+                        <div class="text-white/70">Items Redeemed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Area -->
+            <div class="text-center mb-8">
+                <div class="relative inline-block">
+                    <button id="coinButton" onclick="tapCoin()" class="coin-gradient w-48 h-48 rounded-full shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-yellow-300 relative overflow-hidden">
+                        <div class="text-6xl">🪙</div>
+                        <div class="text-white font-bold text-lg mt-2">TAP ME!</div>
+                    </button>
+                    <div id="sparkles" class="absolute inset-0 pointer-events-none"></div>
+                </div>
+                <p class="text-white/80 mt-4 text-lg">Tap the coin to earn rewards!</p>
+            </div>
+
+            <!-- Redeem Section -->
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">🎁 Redeem Your Coins</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white/5 rounded-lg p-4 text-center border border-white/10">
+                        <div class="text-3xl mb-2">💰</div>
+                        <h4 class="text-white font-semibold mb-2">₱50 Pesos</h4>
+                        <p class="text-yellow-400 font-bold mb-3">2,000 Taps</p>
+                        <button onclick="redeem('₱50 Pesos', 2000)" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                            Redeem
+                        </button>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-4 text-center border border-white/10">
+                        <div class="text-3xl mb-2">💵</div>
+                        <h4 class="text-white font-semibold mb-2">₱100 Pesos</h4>
+                        <p class="text-yellow-400 font-bold mb-3">4,000 Taps</p>
+                        <button onclick="redeem('₱100 Pesos', 4000)" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                            Redeem
+                        </button>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-4 text-center border border-white/10">
+                        <div class="text-3xl mb-2">💸</div>
+                        <h4 class="text-white font-semibold mb-2">₱500 Pesos</h4>
+                        <p class="text-yellow-400 font-bold mb-3">20,000 Taps</p>
+                        <button onclick="redeem('₱500 Pesos', 20000)" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                            Redeem
+                        </button>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-4 text-center border border-white/10">
+                        <div class="text-3xl mb-2">💎</div>
+                        <h4 class="text-white font-semibold mb-2">₱1,000 Pesos</h4>
+                        <p class="text-yellow-400 font-bold mb-3">40,000 Taps</p>
+                        <button onclick="redeem('₱1,000 Pesos', 40000)" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                            Redeem
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="hidden container mx-auto px-4 py-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-white">🔐 Admin Dashboard</h2>
+                <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors">
+                    Logout
+                </button>
+            </div>
+            
+            <!-- Referral Statistics -->
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 mb-6 border border-white/20">
+                <h3 class="text-xl font-bold text-white mb-4">📊 Referral Statistics</h3>
+                <div id="referralStats" class="grid md:grid-cols-3 gap-4 mb-4">
+                    <!-- Referral stats will be populated here -->
+                </div>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                <h3 class="text-xl font-bold text-white mb-4">User Applications</h3>
+                <div id="userList" class="space-y-4">
+                    <!-- User applications will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="fixed top-4 right-4 z-50"></div>
+
+    <script>
+        // Demo data storage (in real app, this would be a database)
+        let users = [
+            { id: 1, name: "demo", username: "demo", password: "demo123", status: "accepted", coins: 50, taps: 25, redeemed: 1, referredBy: null, registrationDate: new Date().toISOString() }
+        ];
+        let currentUser = null;
+        const ADMIN_KEY = "theaddmin17"; // In real app, this would be securely stored
+
+        // Screen management
+        function showScreen(screenId) {
+            const screens = ['welcomeScreen', 'registerScreen', 'loginScreen', 'adminLoginScreen', 'pendingScreen', 'rejectedScreen', 'gameScreen', 'adminPanel'];
+            screens.forEach(screen => {
+                document.getElementById(screen).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function showWelcome() { showScreen('welcomeScreen'); }
+        function showRegister() { showScreen('registerScreen'); }
+        function showLogin() { showScreen('loginScreen'); }
+        function showAdminLogin() { showScreen('adminLoginScreen'); }
+
+        // User registration
+        function registerUser(event) {
+            event.preventDefault();
+            const name = document.getElementById('regName').value;
+            const password = document.getElementById('regPassword').value;
+            const referralCode = getReferralCode();
+
+            // Check if user already exists
+            if (users.find(u => u.username === name)) {
+                showMessage('Username already taken!', 'error');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: users.length + 1,
+                name,
+                username: name,
+                password,
+                status: 'pending',
+                coins: 0,
+                taps: 0,
+                redeemed: 0,
+                referredBy: referralCode || null,
+                registrationDate: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            showMessage('Registration successful! Please wait for admin approval.', 'success');
+            
+            // Clear form
+            document.getElementById('regName').value = '';
+            document.getElementById('regPassword').value = '';
+            
+            showWelcome();
+        }
+
+        // User login
+        function loginUser(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (!user) {
+                showMessage('Invalid username or password!', 'error');
+                return;
+            }
+
+            currentUser = user;
+            
+            if (user.status === 'pending') {
+                showScreen('pendingScreen');
+            } else if (user.status === 'rejected') {
+                showScreen('rejectedScreen');
+            } else if (user.status === 'accepted') {
+                loadGameScreen();
+            }
+        }
+
+        // Admin login
+        function adminLogin(event) {
+            event.preventDefault();
+            const key = document.getElementById('adminKey').value;
+            
+            if (key === ADMIN_KEY) {
+                loadAdminPanel();
+            } else {
+                showMessage('Invalid admin key!', 'error');
+            }
+        }
+
+        // Load game screen
+        function loadGameScreen() {
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('coinCount').textContent = currentUser.coins;
+            document.getElementById('tapCount').textContent = currentUser.taps;
+            document.getElementById('redeemCount').textContent = currentUser.redeemed;
+            showScreen('gameScreen');
+        }
+
+        // Coin tapping game
+        function tapCoin() {
+            if (!currentUser) return;
+            
+            currentUser.coins += 1; // 1 coin per tap
+            currentUser.taps++;
+            
+            // Update display
+            document.getElementById('coinCount').textContent = currentUser.coins;
+            document.getElementById('tapCount').textContent = currentUser.taps;
+            
+            // Add animation
+            const coinButton = document.getElementById('coinButton');
+            coinButton.classList.add('coin-bounce');
+            setTimeout(() => coinButton.classList.remove('coin-bounce'), 300);
+            
+            // Add sparkle effect
+            createSparkle();
+            
+            // Show coin earned message
+            showMessage(`+1 coin earned!`, 'success', 1000);
+        }
+
+        // Create sparkle animation
+        function createSparkle() {
+            const sparklesContainer = document.getElementById('sparkles');
+            const sparkle = document.createElement('div');
+            sparkle.className = 'absolute w-4 h-4 bg-yellow-300 rounded-full sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparklesContainer.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 500);
+        }
+
+        // Redeem items
+        function redeem(item, cost) {
+            if (!currentUser) return;
+            
+            if (currentUser.taps < cost) {
+                showMessage(`Not enough taps! You need ${cost} taps.`, 'error');
+                return;
+            }
+            
+            currentUser.taps -= cost;
+            currentUser.redeemed++;
+            
+            // Update display
+            document.getElementById('tapCount').textContent = currentUser.taps;
+            document.getElementById('redeemCount').textContent = currentUser.redeemed;
+            
+            showMessage(`Successfully redeemed ${item}! Check your email for details.`, 'success');
+        }
+
+        // Load admin panel
+        function loadAdminPanel() {
+            // Load referral statistics
+            loadReferralStats();
+            
+            const userList = document.getElementById('userList');
+            userList.innerHTML = '';
+            
+            users.forEach(user => {
+                if (user.username === 'demo') return; // Skip demo user
+                
+                const registrationDate = new Date(user.registrationDate).toLocaleDateString();
+                const referralInfo = user.referredBy ? `Referred by: ${user.referredBy}` : 'Direct registration';
+                
+                const userCard = document.createElement('div');
+                userCard.className = 'bg-white/5 rounded-lg p-4 border border-white/10';
+                userCard.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="text-white font-semibold">${user.name}</h4>
+                            <p class="text-white/70">Username: ${user.username}</p>
+                            <p class="text-white/60 text-sm">📅 Registered: ${registrationDate}</p>
+                            <p class="text-white/60 text-sm">🔗 ${referralInfo}</p>
+                            <span class="inline-block px-2 py-1 rounded text-xs font-semibold mt-2 ${
+                                user.status === 'pending' ? 'bg-yellow-500 text-black' :
+                                user.status === 'accepted' ? 'bg-green-500 text-white' :
+                                'bg-red-500 text-white'
+                            }">${user.status.toUpperCase()}</span>
+                        </div>
+                        <div class="space-x-2">
+                            ${user.status === 'pending' ? `
+                                <button onclick="updateUserStatus(${user.id}, 'accepted')" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm font-semibold transition-colors">
+                                    Accept
+                                </button>
+                                <button onclick="updateUserStatus(${user.id}, 'rejected')" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm font-semibold transition-colors">
+                                    Reject
+                                </button>
+                            ` : `
+                                <span class="text-white/50 text-sm">Status: ${user.status}</span>
+                            `}
+                        </div>
+                    </div>
+                `;
+                userList.appendChild(userCard);
+            });
+            
+            showScreen('adminPanel');
+        }
+
+        // Load referral statistics
+        function loadReferralStats() {
+            const referralStats = document.getElementById('referralStats');
+            
+            // Calculate statistics
+            const totalUsers = users.filter(u => u.username !== 'demo').length;
+            const referredUsers = users.filter(u => u.username !== 'demo' && u.referredBy).length;
+            const directUsers = totalUsers - referredUsers;
+            
+            // Get top referrers
+            const referralCounts = {};
+            users.forEach(user => {
+                if (user.referredBy && user.username !== 'demo') {
+                    referralCounts[user.referredBy] = (referralCounts[user.referredBy] || 0) + 1;
+                }
+            });
+            
+            const topReferrer = Object.keys(referralCounts).length > 0 
+                ? Object.keys(referralCounts).reduce((a, b) => referralCounts[a] > referralCounts[b] ? a : b)
+                : 'None';
+            
+            referralStats.innerHTML = `
+                <div class="bg-white/5 rounded-lg p-4 text-center border border-white/10">
+                    <div class="text-2xl font-bold text-blue-400">${totalUsers}</div>
+                    <div class="text-white/70 text-sm">Total Users</div>
+                </div>
+                <div class="bg-white/5 rounded-lg p-4 text-center border border-white/10">
+                    <div class="text-2xl font-bold text-green-400">${referredUsers}</div>
+                    <div class="text-white/70 text-sm">Referred Users</div>
+                </div>
+                <div class="bg-white/5 rounded-lg p-4 text-center border border-white/10">
+                    <div class="text-2xl font-bold text-yellow-400">${directUsers}</div>
+                    <div class="text-white/70 text-sm">Direct Signups</div>
+                </div>
+            `;
+            
+            // Add top referrer info if exists
+            if (topReferrer !== 'None') {
+                referralStats.innerHTML += `
+                    <div class="md:col-span-3 bg-white/5 rounded-lg p-4 text-center border border-white/10 mt-4">
+                        <div class="text-lg font-bold text-purple-400">🏆 Top Referrer: ${topReferrer}</div>
+                        <div class="text-white/70 text-sm">${referralCounts[topReferrer]} referrals</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Update user status
+        function updateUserStatus(userId, status) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.status = status;
+                showMessage(`User ${status} successfully!`, 'success');
+                loadAdminPanel(); // Refresh the panel
+            }
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            showWelcome();
+        }
+
+        // Show messages
+        function showMessage(message, type, duration = 3000) {
+            const messageContainer = document.getElementById('messageContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `p-4 rounded-lg mb-2 font-semibold transition-all transform translate-x-full ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            messageDiv.textContent = message;
+            
+            messageContainer.appendChild(messageDiv);
+            
+            // Animate in
+            setTimeout(() => messageDiv.classList.remove('translate-x-full'), 100);
+            
+            // Remove after duration
+            setTimeout(() => {
+                messageDiv.classList.add('translate-x-full');
+                setTimeout(() => messageDiv.remove(), 300);
+            }, duration);
+        }
+
+        // Facebook share function
+        function shareOnFacebook() {
+            const referralCode = currentUser ? currentUser.username : 'anonymous';
+            const gameUrl = window.location.origin + window.location.pathname + '?ref=' + referralCode;
+            const shareText = "🪙 Join me in CoinTap! Tap coins, earn rewards, and redeem for real pesos! Start making money today!";
+            const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(gameUrl)}`;
+            
+            // Open Facebook share dialog in new window
+            window.open(facebookUrl, 'facebook-share-dialog', 'width=626,height=436');
+            
+            // Also show a message with the actual working link
+            showMessage(`Share link: ${gameUrl}`, 'success', 8000);
+            
+            // Copy to clipboard for easy sharing
+            navigator.clipboard.writeText(gameUrl).then(() => {
+                showMessage('Link copied to clipboard!', 'success', 3000);
+            }).catch(() => {
+                // Fallback if clipboard API fails
+                console.log('Clipboard copy failed, but link is shown in message');
+            });
+        }
+
+        // Get referral code from URL
+        function getReferralCode() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('ref');
+        }
+
+        // Initialize app
+        showWelcome();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96b4a92a90a2fed4',t:'MTc1NDU0NzU1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
